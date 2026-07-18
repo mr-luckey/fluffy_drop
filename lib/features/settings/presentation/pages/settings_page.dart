@@ -28,7 +28,6 @@ class _SettingsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    // Material is required for Switch / InkWell under AppScaffoldBg (Stack).
     return AppScaffoldBg(
       child: Material(
         type: MaterialType.transparency,
@@ -59,6 +58,13 @@ class _SettingsBody extends StatelessWidget {
                           fontSize: 48.sp,
                           color: colors.textWhite,
                           decoration: TextDecoration.none,
+                          shadows: const [
+                            Shadow(
+                              offset: Offset(0, 2),
+                              blurRadius: 4,
+                              color: Colors.black45,
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -74,40 +80,56 @@ class _SettingsBody extends StatelessWidget {
                         vertical: 8.h,
                       ),
                       children: [
-                        _SettingsSwitchRow(
-                          label: 'Music',
-                          value: state.music,
-                          onChanged: (v) =>
-                              context.read<SettingsCubit>().setMusic(v),
+                        _SettingsPanel(
+                          child: Column(
+                            children: [
+                              _SettingsSwitchRow(
+                                label: 'Music',
+                                value: state.music,
+                                onChanged: (v) =>
+                                    context.read<SettingsCubit>().setMusic(v),
+                              ),
+                              _Divider(),
+                              _SettingsSwitchRow(
+                                label: 'SFX',
+                                value: state.sfx,
+                                onChanged: (v) =>
+                                    context.read<SettingsCubit>().setSfx(v),
+                              ),
+                              _Divider(),
+                              _SettingsSwitchRow(
+                                label: 'Haptics',
+                                value: state.haptics,
+                                onChanged: (v) =>
+                                    context.read<SettingsCubit>().setHaptics(v),
+                              ),
+                            ],
+                          ),
                         ),
-                        SizedBox(height: 12.h),
-                        _SettingsSwitchRow(
-                          label: 'SFX',
-                          value: state.sfx,
-                          onChanged: (v) =>
-                              context.read<SettingsCubit>().setSfx(v),
-                        ),
-                        SizedBox(height: 12.h),
-                        _SettingsSwitchRow(
-                          label: 'Haptics',
-                          value: state.haptics,
-                          onChanged: (v) =>
-                              context.read<SettingsCubit>().setHaptics(v),
+                        SizedBox(height: 20.h),
+                        _SettingsPanel(
+                          child: Column(
+                            children: [
+                              _SettingsTile(
+                                label: 'Credits',
+                                onTap: () => _showCreditsDialog(context),
+                              ),
+                              _Divider(),
+                              _SettingsTile(
+                                label: 'Reset Progress',
+                                destructive: true,
+                                onTap: () => _showResetDialog(context),
+                              ),
+                            ],
+                          ),
                         ),
                         SizedBox(height: 24.h),
-                        Divider(
-                          color: colors.panelLight.withValues(alpha: 0.4),
-                        ),
-                        SizedBox(height: 12.h),
-                        _SettingsTile(
-                          label: 'Credits',
-                          onTap: () => _showCreditsDialog(context),
-                        ),
-                        SizedBox(height: 12.h),
-                        _SettingsTile(
-                          label: 'Reset Progress',
-                          destructive: true,
-                          onTap: () => _showResetDialog(context),
+                        const Center(
+                          child: FluffyMascot(
+                            colorName: 'yellow',
+                            pose: FluffyPose.idle,
+                            size: 88,
+                          ),
                         ),
                       ],
                     );
@@ -125,9 +147,14 @@ class _SettingsBody extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Credits'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text(
+          'Credits',
+          style: TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700),
+        ),
         content: const Text(
           'Fluffy Drop\n\nBuilt with Flutter.\nArt, design, and puzzle fun by the Fluffy team.',
+          style: TextStyle(fontFamily: 'Fredoka'),
         ),
         actions: [
           TextButton(
@@ -143,9 +170,14 @@ class _SettingsBody extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Reset Progress?'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text(
+          'Reset Progress?',
+          style: TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700),
+        ),
         content: const Text(
           'This will erase all levels, coins, and boosters. This cannot be undone.',
+          style: TextStyle(fontFamily: 'Fredoka'),
         ),
         actions: [
           TextButton(
@@ -162,10 +194,56 @@ class _SettingsBody extends StatelessWidget {
                 context.go(AppRoutes.home);
               }
             },
-            child: const Text('Reset'),
+            child: Text(
+              'Reset',
+              style: TextStyle(color: context.colors.fluffyRed),
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SettingsPanel extends StatelessWidget {
+  const _SettingsPanel({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFFFFF), Color(0xFFEAF4FF)],
+        ),
+        borderRadius: BorderRadius.circular(28.r),
+        border: Border.all(color: colors.bannerYellowStroke, width: 3),
+        boxShadow: [
+          BoxShadow(
+            color: colors.bgLabDeep.withValues(alpha: 0.25),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+}
+
+class _Divider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      height: 1,
+      thickness: 1,
+      indent: 20.w,
+      endIndent: 20.w,
+      color: context.colors.bannerBlue.withValues(alpha: 0.12),
     );
   }
 }
@@ -184,13 +262,8 @@ class _SettingsSwitchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Container(
-      constraints: BoxConstraints(minHeight: 72.h),
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: colors.panelLight.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(20.r),
-      ),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       child: Row(
         children: [
           Expanded(
@@ -200,7 +273,7 @@ class _SettingsSwitchRow extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Fredoka',
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: 32.sp,
                 color: colors.bgLabDeep,
                 decoration: TextDecoration.none,
@@ -234,22 +307,18 @@ class _SettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Material(
-      color: colors.panelLight.withValues(alpha: 0.92),
+    return InkWell(
+      onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20.r),
-        child: Container(
-          constraints: BoxConstraints(minHeight: 72.h),
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
+        child: Align(
           alignment: Alignment.centerLeft,
           child: Text(
             label,
             style: TextStyle(
               fontFamily: 'Fredoka',
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               fontSize: 32.sp,
               color: destructive ? colors.fluffyRed : colors.bgLabDeep,
               decoration: TextDecoration.none,
@@ -270,8 +339,10 @@ class _BackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Material(
-      color: colors.panelLight.withValues(alpha: 0.9),
+      color: Colors.white.withValues(alpha: 0.95),
       shape: const CircleBorder(),
+      elevation: 3,
+      shadowColor: colors.bgLabDeep.withValues(alpha: 0.35),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onPressed,
@@ -281,7 +352,7 @@ class _BackButton extends StatelessWidget {
           child: Icon(
             Icons.arrow_back_ios_new,
             size: 28.sp,
-            color: colors.bgLabDeep,
+            color: colors.bannerBlue,
           ),
         ),
       ),

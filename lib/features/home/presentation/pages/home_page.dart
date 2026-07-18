@@ -38,7 +38,7 @@ class _HomeBody extends StatelessWidget {
                 builder: (context, constraints) {
                   return SingleChildScrollView(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 32.w,
+                      horizontal: 28.w,
                       vertical: 8.h,
                     ),
                     child: ConstrainedBox(
@@ -65,20 +65,47 @@ class _HomeBody extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: 24.h),
-                          const LogoComposite(scale: 0.68),
-                          SizedBox(height: 4.h),
-                          const FluffyMascot(
-                            colorName: 'yellow',
-                            pose: FluffyPose.wave,
-                            size: 110,
+                          SizedBox(height: 12.h),
+                          const LogoComposite(scale: 0.72),
+                          SizedBox(height: 8.h),
+                          // Mascot parade — replaces the muddy BG circle strip.
+                          SizedBox(
+                            height: 120.h,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Positioned(
+                                  left: 24.w,
+                                  bottom: 8.h,
+                                  child: const FluffyMascot(
+                                    colorName: 'pink',
+                                    pose: FluffyPose.idle,
+                                    size: 72,
+                                  ),
+                                ),
+                                Positioned(
+                                  right: 24.w,
+                                  bottom: 8.h,
+                                  child: const FluffyMascot(
+                                    colorName: 'blue',
+                                    pose: FluffyPose.idle,
+                                    size: 72,
+                                  ),
+                                ),
+                                const FluffyMascot(
+                                  colorName: 'yellow',
+                                  pose: FluffyPose.wave,
+                                  size: 118,
+                                ),
+                              ],
+                            ),
                           ),
                           SizedBox(height: 20.h),
                           PrimaryCtaButton(
                             label: state.hasSavedMoves
-                                ? 'RESUME Lv.${state.resumeLevelId}'
+                                ? 'RESUME  Lv.${state.resumeLevelId}'
                                 : 'PLAY',
-                            height: 108,
+                            height: 112,
                             onPressed: () {
                               getIt<AudioCubit>().tap();
                               context.push(
@@ -86,31 +113,32 @@ class _HomeBody extends StatelessWidget {
                               );
                             },
                           ),
-                          SizedBox(height: 16.h),
-                          _HomeSecondaryButton(
+                          SizedBox(height: 14.h),
+                          SecondaryCtaButton(
                             label: 'LEVELS',
-                            height: 88,
                             onPressed: () {
                               getIt<AudioCubit>().tap();
                               context.push(AppRoutes.levels);
                             },
                           ),
-                          SizedBox(height: 20.h),
+                          SizedBox(height: 18.h),
                           Row(
                             children: [
                               Expanded(
-                                child: _HomeNavButton(
+                                child: _CandyNavButton(
                                   label: 'Shop',
+                                  accent: context.colors.coinGold,
                                   onPressed: () {
                                     getIt<AudioCubit>().tap();
                                     context.push(AppRoutes.shop);
                                   },
                                 ),
                               ),
-                              SizedBox(width: 16.w),
+                              SizedBox(width: 14.w),
                               Expanded(
-                                child: _HomeNavButton(
+                                child: _CandyNavButton(
                                   label: 'Events',
+                                  accent: context.colors.fluffyPink,
                                   onPressed: () {
                                     getIt<AudioCubit>().tap();
                                     context.push(AppRoutes.events);
@@ -119,7 +147,7 @@ class _HomeBody extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: 32.h),
+                          SizedBox(height: 28.h),
                         ],
                       ),
                     ),
@@ -134,78 +162,48 @@ class _HomeBody extends StatelessWidget {
   }
 }
 
-class _HomeSecondaryButton extends StatelessWidget {
-  const _HomeSecondaryButton({
+class _CandyNavButton extends StatelessWidget {
+  const _CandyNavButton({
     required this.label,
-    required this.height,
+    required this.accent,
     required this.onPressed,
   });
 
   final String label;
-  final double height;
+  final Color accent;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: height.h,
-        width: double.infinity,
+        height: 88.h,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: colors.panelLight,
-          borderRadius: BorderRadius.circular(48.r),
-          border: Border.all(color: colors.bannerBlue, width: 4),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'Fredoka',
-            fontWeight: FontWeight.w700,
-            fontSize: 40.sp,
-            color: colors.bannerBlue,
-            decoration: TextDecoration.none,
-            decorationThickness: 0,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFFFFFF), Color(0xFFF3F8FF)],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HomeNavButton extends StatelessWidget {
-  const _HomeNavButton({
-    required this.label,
-    required this.onPressed,
-  });
-
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        height: 84.h,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: colors.panelLight,
-          borderRadius: BorderRadius.circular(48.r),
-          border: Border.all(color: colors.bannerBlue, width: 4),
+          borderRadius: BorderRadius.circular(28.r),
+          border: Border.all(color: accent, width: 3.5),
+          boxShadow: [
+            BoxShadow(
+              color: accent.withValues(alpha: 0.35),
+              blurRadius: 0,
+              offset: const Offset(0, 5),
+            ),
+          ],
         ),
         child: Text(
           label,
           style: TextStyle(
             fontFamily: 'Fredoka',
             fontWeight: FontWeight.w700,
-            fontSize: 36.sp,
-            color: colors.bannerBlue,
+            fontSize: 34.sp,
+            color: context.colors.bgLabDeep,
             decoration: TextDecoration.none,
-            decorationThickness: 0,
           ),
         ),
       ),

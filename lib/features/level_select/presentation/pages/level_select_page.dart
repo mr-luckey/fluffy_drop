@@ -109,20 +109,22 @@ class _BackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        width: 88.w,
-        height: 88.w,
-        decoration: BoxDecoration(
-          color: colors.panelLight.withValues(alpha: 0.9),
-          shape: BoxShape.circle,
-        ),
-        alignment: Alignment.center,
-        child: Icon(
-          Icons.arrow_back_ios_new,
-          size: 36.sp,
-          color: colors.bgLabDeep,
+    return Material(
+      color: Colors.white.withValues(alpha: 0.95),
+      shape: const CircleBorder(),
+      elevation: 3,
+      shadowColor: colors.bgLabDeep.withValues(alpha: 0.35),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed,
+        child: SizedBox(
+          width: 88.w,
+          height: 88.w,
+          child: Icon(
+            Icons.arrow_back_ios_new,
+            size: 36.sp,
+            color: colors.bannerBlue,
+          ),
         ),
       ),
     );

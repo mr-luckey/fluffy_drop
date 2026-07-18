@@ -26,6 +26,25 @@ class AppScaffoldBg extends StatelessWidget {
         Positioned.fill(
           child: Image(image: bg.provider(), fit: BoxFit.cover),
         ),
+        // Soft veil on menu BGs — skip on gameplay room blur so board stays bright.
+        if (!useRoomBlur)
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    const Color(0xFF1A2A5A).withValues(alpha: 0.12),
+                    const Color(0xFF1A2A5A).withValues(alpha: 0.02),
+                    const Color(0xFF0B1638).withValues(alpha: 0.5),
+                    const Color(0xFF071028).withValues(alpha: 0.78),
+                  ],
+                  stops: const [0.0, 0.42, 0.75, 1.0],
+                ),
+              ),
+            ),
+          ),
         if (dim)
           Positioned.fill(
             child: ColoredBox(
@@ -48,15 +67,19 @@ class CoinChip extends StatelessWidget {
     final colors = context.colors;
     return Container(
       height: 72.h,
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       decoration: BoxDecoration(
-        color: colors.panelLight.withValues(alpha: 0.95),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFFFFF), Color(0xFFFFF6D6)],
+        ),
         borderRadius: BorderRadius.circular(36.r),
         border: Border.all(color: colors.coinGold, width: 3),
         boxShadow: [
           BoxShadow(
-            color: colors.bgLabDeep.withValues(alpha: 0.25),
-            blurRadius: 8,
+            color: colors.coinGold.withValues(alpha: 0.4),
+            blurRadius: 0,
             offset: const Offset(0, 4),
           ),
         ],
@@ -66,16 +89,16 @@ class CoinChip extends StatelessWidget {
         children: [
           Image(
             image: Assets.images.ui.coin.provider(),
-            width: 48.w,
-            height: 48.w,
+            width: 44.w,
+            height: 44.w,
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 10.w),
           Text(
             '$coins',
             style: TextStyle(
               fontFamily: 'Fredoka',
               fontWeight: FontWeight.w700,
-              fontSize: 36.sp,
+              fontSize: 34.sp,
               color: colors.bgLabDeep,
             ),
           ),
@@ -100,29 +123,35 @@ class PrimaryCtaButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final h = (height ?? 120).h;
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: (height ?? 120).h,
+        height: h,
         width: double.infinity,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color.lerp(colors.bannerBlue, Colors.white, 0.15)!,
-              colors.bannerBlue,
-              Color.lerp(colors.bannerBlue, Colors.black, 0.12)!,
+              Color(0xFF5CB0FF),
+              Color(0xFF2B7FFF),
+              Color(0xFF1A5FD4),
             ],
           ),
-          borderRadius: BorderRadius.circular(60.r),
-          border: Border.all(color: colors.bannerYellowStroke, width: 6),
+          borderRadius: BorderRadius.circular(h * 0.5),
+          border: Border.all(color: colors.bannerYellowStroke, width: 5),
           boxShadow: [
             BoxShadow(
-              color: colors.bgLabDeep.withValues(alpha: 0.35),
-              blurRadius: 12,
-              offset: const Offset(0, 6),
+              color: const Color(0xFF1A5FD4).withValues(alpha: 0.45),
+              blurRadius: 0,
+              offset: const Offset(0, 8),
+            ),
+            BoxShadow(
+              color: colors.bannerYellowStroke.withValues(alpha: 0.35),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -131,12 +160,13 @@ class PrimaryCtaButton extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Fredoka',
             fontWeight: FontWeight.w700,
-            fontSize: 56.sp,
+            fontSize: 52.sp,
             color: colors.textWhite,
             decoration: TextDecoration.none,
             decorationThickness: 0,
+            letterSpacing: 1.2,
             shadows: const [
-              Shadow(offset: Offset(0, 2), blurRadius: 0, color: Colors.black26),
+              Shadow(offset: Offset(0, 3), blurRadius: 0, color: Colors.black38),
             ],
           ),
         ),
@@ -165,9 +195,23 @@ class SecondaryCtaButton extends StatelessWidget {
         width: double.infinity,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: colors.panelLight,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFFFFFF),
+              Color(0xFFE8F3FF),
+            ],
+          ),
           borderRadius: BorderRadius.circular(48.r),
           border: Border.all(color: colors.bannerBlue, width: 4),
+          boxShadow: [
+            BoxShadow(
+              color: colors.bannerBlue.withValues(alpha: 0.25),
+              blurRadius: 0,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
         child: Text(
           label,
