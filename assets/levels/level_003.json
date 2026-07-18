@@ -1,0 +1,105 @@
+{
+  "id": 3,
+  "difficulty": "easy",
+  "rows": 8,
+  "cols": 6,
+  "blocked": [
+    [
+      0,
+      3
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "bombs": [
+    [
+      3,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "wells": [
+    {
+      "id": "w1",
+      "color": "c0",
+      "origin": [
+        1,
+        0
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w2",
+      "color": "c1",
+      "origin": [
+        1,
+        2
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w3",
+      "color": "c2",
+      "origin": [
+        2,
+        3
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    }
+  ],
+  "fluffies": [
+    {
+      "id": "f1",
+      "color": "c0",
+      "cell": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "f2",
+      "color": "c1",
+      "cell": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "f3",
+      "color": "c2",
+      "cell": [
+        3,
+        5
+      ]
+    }
+  ],
+  "queues": [],
+  "specials": []
+}

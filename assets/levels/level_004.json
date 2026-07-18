@@ -1,0 +1,132 @@
+{
+  "id": 4,
+  "difficulty": "easy",
+  "rows": 9,
+  "cols": 7,
+  "blocked": [
+    [
+      7,
+      1
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "bombs": [
+    [
+      0,
+      4
+    ],
+    [
+      5,
+      2
+    ]
+  ],
+  "wells": [
+    {
+      "id": "w1",
+      "color": "c0",
+      "origin": [
+        1,
+        6
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w2",
+      "color": "c1",
+      "origin": [
+        1,
+        4
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w3",
+      "color": "c2",
+      "origin": [
+        2,
+        3
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w4",
+      "color": "c3",
+      "origin": [
+        3,
+        2
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    }
+  ],
+  "fluffies": [
+    {
+      "id": "f1",
+      "color": "c0",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "f2",
+      "color": "c1",
+      "cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "f3",
+      "color": "c2",
+      "cell": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "f4",
+      "color": "c3",
+      "cell": [
+        4,
+        0
+      ]
+    }
+  ],
+  "queues": [],
+  "specials": []
+}

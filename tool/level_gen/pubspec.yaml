@@ -1,0 +1,10 @@
+name: level_gen
+description: Generate and verify Fluffy Drop levels
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  fluffy_drop:
+    path: ../../

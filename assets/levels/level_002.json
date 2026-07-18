@@ -1,0 +1,65 @@
+{
+  "id": 2,
+  "difficulty": "tutorial",
+  "rows": 8,
+  "cols": 6,
+  "blocked": [
+    [
+      7,
+      2
+    ]
+  ],
+  "bombs": [],
+  "wells": [
+    {
+      "id": "w1",
+      "color": "c0",
+      "origin": [
+        1,
+        5
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "w2",
+      "color": "c1",
+      "origin": [
+        1,
+        3
+      ],
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "capacity": 1
+    }
+  ],
+  "fluffies": [
+    {
+      "id": "f1",
+      "color": "c0",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "f2",
+      "color": "c1",
+      "cell": [
+        2,
+        0
+      ]
+    }
+  ],
+  "queues": [],
+  "specials": []
+}
